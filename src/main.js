@@ -13,6 +13,9 @@ const weatherAPI ="https://api.open-meteo.com/v1/forecast?&hourly=temperature_2m
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
+//save last updated vals
+let lastUpdateVals = ["Berlin, Germany", [52.52437, 52.52437]]
+
 //current units
 let curunits = 0;
 let curunitsshort = ["C", "kmh"]
@@ -44,6 +47,7 @@ function addSuggestion(suggestionStr, suggestionID) {
         let coords = suggestion.id.split(",");
         
         //load that location onto the webpage functionality
+        lastUpdateVals = [suggestion.textContent, coords]
         await updateLocation(suggestion.textContent, coords);
 
         //clear the suggestions list
@@ -155,14 +159,16 @@ async function updateLocation(name, coords) {
 function startUnitSelectorListener() {
     //swap the units round
     unitselect.addEventListener("change", event => {
-        if (curunits==0){
+        if (unitselect.value=="Imperial"){ //imperial selected
             curunits=1;
-            curunitsshort = ["F", "mph"]
-        } else{
+            curunitsshort = ["F", "mph"];
+        } else{ //metric selected
             curunits=0;
             curunitsshort = ["C", "kmh"]
-        }}
-    );
+        }
+        //refresh with the new units
+        updateLocation(lastUpdateVals[0], lastUpdateVals[1]);
+    });
 }
 
 
