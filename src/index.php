@@ -14,7 +14,7 @@
             <!-- logo -->
              <img src="assets/logo.png" id="logo" alt="Logo">
              <!-- units select box -->
-            <select>
+            <select id="unitselector">
                 <option>Metric</option>
                 <option>Imperial</option>
             </select>

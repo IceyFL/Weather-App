@@ -2,10 +2,20 @@
 const suggestionbox = document.getElementById("suggestionbox");
 //get searchbar
 const searchbar = document.getElementById("searchbox");
+//get unit select box
+const unitselect = document.getElementById("unitselector");
 //api link for cities sugggestions 
 const citiesAPI = "https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&googsrc=ai-uk&name="
 //base api for the weather
 const weatherAPI ="https://api.open-meteo.com/v1/forecast?&hourly=temperature_2m";
+
+//lists of days and months
+const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+//current units
+let curunits = 0;
+let curunitsshort = ["C", "kmh"]
 
 //function to clear the suggestions box
 function clearSuggestions() {
@@ -86,8 +96,10 @@ async function startSearchBarListener() {
 
 //function to get the weather of a location
 async function getWeather(coords) {
-        //make version of the url with the 
+    //make version of the url with the 
     let reqURL = weatherAPI + "&latitude=" + coords[0] + "&longitude=" + coords[1];
+    //if imperial units set
+    if (curunits==1) {reqURL+="&temperature_unit=fahrenheit&wind_speed_unit=mph"}
 
     //try statement to avoid errors
     try {
@@ -118,8 +130,14 @@ async function updateLocation(name, coords) {
     const weather = await getWeather(coords);
     
     //get current date
-    let curdate = new Date();
-    //format it
+    const curdate = new Date();
+
+
+    //get the date message
+    const datemsg = document.getElementById("dateMsg");
+    datemsg.textContent = days[curdate.getDay()-1] + ", " + months[curdate.getMonth()-1] + " " + curdate.getDate() + " " + curdate.getFullYear();
+
+    //format current date
     let formatted = curdate.toISOString().slice(0, 16);
     //round down to hour
     formatted = formatted.slice(0, -2) + "00";
@@ -130,8 +148,25 @@ async function updateLocation(name, coords) {
 
     //get temp message and update it
     const tempmsg = document.getElementById("curtemp");
-    tempmsg.textContent = curtemp + "°";
+    tempmsg.textContent = curtemp + curunitsshort[0] + "°";
+}
+
+//function to start the listener for changes in the unit selector
+function startUnitSelectorListener() {
+    //swap the units round
+    unitselect.addEventListener("change", event => {
+        if (curunits==0){
+            curunits=1;
+            curunitsshort = ["F", "mph"]
+        } else{
+            curunits=0;
+            curunitsshort = ["C", "kmh"]
+        }}
+    );
 }
 
 
+//default to berlin on loading site
+updateLocation("Berlin, Germany", [52.52437, 52.52437])
 startSearchBarListener();
+startUnitSelectorListener();
