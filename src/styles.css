@@ -1,0 +1,116 @@
+/* set variables to be used throughout */
+:root {
+    --backgroundColor: rgb(75, 0, 80);
+    --mainColor: rgb(156, 61, 234);
+}
+
+body {
+    /* set the background color */
+    background: var(--backgroundColor);
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* navbar styling */
+.navbar {
+    width: 100%;
+    justify-content: flex-end;
+    display: flex;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.navbar select {
+    height: 30px;
+    vertical-align: auto;
+    margin-right: 20px;
+    background-color: #ffffffaa;
+    font-weight: bold;
+}
+
+/* style the logo for the navbar */
+#logo {
+    height: 50px;
+    /* get the logo to be centered while also having the select box on the right */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* style the welcome message */
+#welcomeMessage {
+    color: white;
+    justify-self: center;
+    margin : 50px 20px 20px 20px;
+}
+
+/* seach bar */
+.searchbar {
+    text-align: center;
+    margin: 30px 0;
+    position: relative;
+}
+#searchbox {
+    padding: 8px;
+    width: 300px;
+    border-radius: 5px;
+    background: #777777aa;
+    border: none;
+    color:white;
+    font-size: 18px;
+}
+#searchbox::placeholder{
+    color:white;
+}
+.suggestions li ul {
+    background: white;
+    width: 300px;
+    justify-self: center;
+    margin:0;
+    padding: 5px;
+    border: solid black 1px;
+}
+
+.suggestions {
+    position: absolute;
+    justify-self: center;
+    left: 0;
+    right: 0;
+}
+
+/* style the main display of temp and location */
+.mainDisplay {
+    background: var(--mainColor);
+    display: flex;
+    color: white;
+    border-radius: 7px;
+    width: 90%;
+    height: 170px;
+    justify-self: center;
+}
+/* center the messages div */
+#messages {
+    align-items: center;
+    margin-left: 7%;
+    /* make it centered in the div */
+    height: 50px;
+    padding: 60px 0;
+}
+/* style the location message */
+#locationMsg {
+    font-size: 20px;
+    align-self: center;
+    margin: 0 10px 0 0;
+}
+/* style the date message */
+#dateMsg {
+    align-self:center;
+    margin: 0;
+}
+/* style the current temperature display */
+#curtemp {
+    align-self: center;
+    font-size: 60px;
+    font-weight: normal;
+    margin-left: auto;
+    margin-right: 7%;
+}
