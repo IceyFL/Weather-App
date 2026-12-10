@@ -1,24 +1,32 @@
+// GET ALL OF THE BOXES THAT WILL NEED UPDATING
 //get suggestion list 
 const suggestionbox = document.getElementById("suggestionbox");
 //get searchbar
 const searchbar = document.getElementById("searchbox");
 //get unit select box
 const unitselect = document.getElementById("unitselector");
+//get curtemp box
+const curtemp = document.getElementById("curtemp");
+//get feels like box
+const feelslikebox = document.getElementById("feelslike");
+//get humidity box
+const humiditybox = document.getElementById("humidity");
+//get wind box
+const windbox = document.getElementById("wind");
+//get precipitation box
+const precipbox = document.getElementById("precipitation");
+
 //api link for cities sugggestions 
 const citiesAPI = "https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&googsrc=ai-uk&name="
-//base api for the weather
-const weatherAPI ="https://api.open-meteo.com/v1/forecast?&hourly=temperature_2m";
-
-//lists of days and months
-const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+//base api for the weather with base variables
+const weatherAPI ="https://api.open-meteo.com/v1/forecast?daily=temperature_2m_max,temperature_2m_min,weather_code&current=apparent_temperature,temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code";
 
 //save last updated vals
 let lastUpdateVals = ["Berlin, Germany", [52.52437, 52.52437]]
 
 //current units
 let curunits = 0;
-let curunitsshort = ["C", "kmh"]
+let curunitsshort = ["C°", "km/h"]
 
 //function to clear the suggestions box
 function clearSuggestions() {
@@ -139,20 +147,32 @@ async function updateLocation(name, coords) {
 
     //get the date message
     const datemsg = document.getElementById("dateMsg");
-    datemsg.textContent = days[curdate.getDay()-1] + ", " + months[curdate.getMonth()-1] + " " + curdate.getDate() + " " + curdate.getFullYear();
+    //get the day and month
+    let day = curdate.toLocaleDateString("en-GB", { weekday: "long" })
+    let month = curdate.toLocaleDateString("en-gb", {month: "short"})
+    //add the text to it
+    datemsg.textContent = day + ", " + month + " " + curdate.getDate() + " " + curdate.getFullYear();
 
-    //format current date
-    let formatted = curdate.toISOString().slice(0, 16);
-    //round down to hour
-    formatted = formatted.slice(0, -2) + "00";
-    //find cur temps index
-    let curtempindex = weather.hourly.time.indexOf(formatted);
-    let curtemp = weather.hourly.temperature_2m[curtempindex]
+    //get current info
+    const current = weather["current"];
 
+    //put the current temp on the messagebox
+    curtemp.textContent = current["temperature_2m"] + "°";
 
-    //get temp message and update it
-    const tempmsg = document.getElementById("curtemp");
-    tempmsg.textContent = curtemp + curunitsshort[0] + "°";
+    //update the current extra info boxes
+    feelslikebox.textContent = current["apparent_temperature"] + "°";
+    humiditybox.textContent = current["relative_humidity_2m"] + "%";
+    windbox.textContent = current["wind_speed_10m"] + curunitsshort[1];
+    precipbox.textContent = current["precipitation"] + "mm";
+    
+    //get days
+    const daysInfo = weather["daily"];
+    //foreach day in the api return add it to the website
+    for (let i = 0; i < daysInfo.time.length; i++) {
+        //get weekday
+        let weekDay = new Date(daysInfo.time[i]).toLocaleDateString("en-GB", { weekday: "short"});
+        addDailyBox(weekDay, daysInfo.temperature_2m_min[i] + "°", daysInfo.temperature_2m_max[i] + "°")
+    }
 }
 
 //function to start the listener for changes in the unit selector
@@ -161,16 +181,48 @@ function startUnitSelectorListener() {
     unitselect.addEventListener("change", event => {
         if (unitselect.value=="Imperial"){ //imperial selected
             curunits=1;
-            curunitsshort = ["F", "mph"];
+            curunitsshort = ["F°", "mp/h"];
         } else{ //metric selected
             curunits=0;
-            curunitsshort = ["C", "kmh"]
+            curunitsshort = ["C°", "km/h"]
         }
         //refresh with the new units
         updateLocation(lastUpdateVals[0], lastUpdateVals[1]);
     });
 }
 
+
+//function to create the a daily label box
+function addDailyBox(dayLabel, maxTemp, minTemp) {
+
+    const dailyContainer = document.getElementById("daily");
+    if (!dailyContainer) return;
+
+    //create the main div for the day box
+    const dailyBox = document.createElement("div");
+    dailyBox.className = "dailybox";
+
+    //create the heading for the days name
+    const heading = document.createElement("h1");
+    heading.textContent = dayLabel;
+
+    //create the minmax div
+    const minmax = document.createElement("div");
+    minmax.className = "minmax";
+
+    //create the min temp
+    const maxP = document.createElement("p");
+    maxP.textContent = maxTemp;
+
+    //create the max temp
+    const minP = document.createElement("p");
+    minP.textContent = minTemp;
+
+    //add them all to the correct parents
+    minmax.append(maxP, minP);
+    dailyBox.append(heading, minmax);
+    dailyContainer.appendChild(dailyBox);
+}
 
 //default to berlin on loading site
 updateLocation("Berlin, Germany", [52.52437, 52.52437])

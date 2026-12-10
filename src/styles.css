@@ -114,3 +114,76 @@ body {
     margin-left: auto;
     margin-right: 7%;
 }
+
+/* make the extra info box into a auto resizing grid */
+.extrainfo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+    margin: 20px auto;
+    margin-top: 30px;
+    width: 90%;
+    box-sizing: border-box;
+}
+
+/* style the extra info box */
+.extrainfobox {
+    color: white;
+    background-color: #777777aa;
+    padding: 0 20px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    min-width: 180px;
+    min-height: 120px;
+    max-height: 120px;
+}
+.extrainfobox h2 {
+    font-size: 20px;
+    font-weight: normal;
+}
+.extrainfobox h1 {
+    font-weight:400;
+}
+
+
+/* style the daily weather div */
+.daily {
+    color: white;
+    width: 90%;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 20px;
+}
+/* style the subheading */
+.daily h1 {
+    font-weight: normal;
+    font-size: 26px;
+    grid-column-start: 1;
+    grid-column-end: -1;
+}
+/* style the individual daily weather boxes */
+.dailybox {
+    text-align: center;
+    border-radius: 8px;
+    background-color: #777777aa;
+    border-radius: 8px;
+    max-width: 120px;
+    min-height: 140px;
+    padding:  10px 0;
+}
+.dailybox h1 {
+    font-weight: normal;
+    font-size: 22px;
+}
+.dailybox p {
+    margin: 0;
+    font-size: 16px;
+}
+/* make the min max be on the same line */
+.minmax {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 10px;
+    margin-top: auto;
+}
