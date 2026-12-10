@@ -14,10 +14,19 @@
             <!-- logo -->
              <img src="assets/logo.png" id="logo" alt="Logo">
              <!-- units select box -->
-            <select id="unitselector">
-                <option>Metric</option>
-                <option>Imperial</option>
-            </select>
+            <div>
+                <span id="curmode">🌙</span>
+                <!-- switch rather than checkbox s-->
+                <label class="switch">
+                    <input type="checkbox" id="lightswitch">
+                    <span class="slider"></span>
+                </label>
+                
+                <select id="unitselector">
+                    <option>Metric</option>
+                    <option>Imperial</option>
+                </select>
+            </div>
         </div>
      </nav>
 

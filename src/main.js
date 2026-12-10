@@ -22,6 +22,10 @@ const dailyContainer = document.getElementById("daily");
 //get the box that contains all the hours
 const hourlyContainer = document.getElementById("hourly");
 
+//get the dark mode indicator and switch
+const lightindic = document.getElementById("curmode");
+const lightswitch = document.getElementById("lightswitch");
+
 //api link for cities sugggestions 
 const citiesAPI = "https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&googsrc=ai-uk&name="
 //base api for the weather with base variables
@@ -196,9 +200,9 @@ async function updateLocation(name, coords) {
 
     //get current info
     const current = weather.current;
-
+    
     //put the current temp on the messagebox
-    curtemp.textContent = current["temperature_2m"] + "°";
+    curtemp.textContent = getWeatherEmoji(current["weather_code"]) + " " + current["temperature_2m"] + "°";
 
     //update the current extra info boxes
     feelslikebox.textContent = current["apparent_temperature"] + "°";
@@ -364,3 +368,18 @@ updateLocation("Berlin, Germany", [52.52437, 52.52437])
 startSearchBarListener();
 startUnitSelectorListener();
 startDaySelectListener();
+
+//default lightswitch to one
+lightswitch.click()
+
+//add listener for the lightswitch
+lightswitch.addEventListener("click", function () {
+  if (this.checked) { //if switch is on
+    //set to dark mode
+    document.documentElement.dataset.theme = 'dark';
+    lightindic.textContent = "🌙";
+  } else { //if switch off set to light mode
+    document.documentElement.dataset.theme = 'light';
+    lightindic.textContent = "☀️";
+  }
+});
