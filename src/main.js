@@ -3,6 +3,8 @@
 const suggestionbox = document.getElementById("suggestionbox");
 //get searchbar
 const searchbar = document.getElementById("searchbox");
+//get the hourly forecast day select box
+const daySelect = document.getElementById("dayselect");
 //get unit select box
 const unitselect = document.getElementById("unitselector");
 //get curtemp box
@@ -17,15 +19,19 @@ const windbox = document.getElementById("wind");
 const precipbox = document.getElementById("precipitation");
 //get the box that contains all the days
 const dailyContainer = document.getElementById("daily");
+//get the box that contains all the hours
+const hourlyContainer = document.getElementById("hourly");
 
 //api link for cities sugggestions 
 const citiesAPI = "https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&googsrc=ai-uk&name="
 //base api for the weather with base variables
-const weatherAPI ="https://api.open-meteo.com/v1/forecast?daily=temperature_2m_max,temperature_2m_min,weather_code&current=apparent_temperature,temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code";
+const weatherAPI ="https://api.open-meteo.com/v1/forecast?daily=temperature_2m_max,temperature_2m_min,weather_code&current=apparent_temperature,temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&hourly=temperature_2m,weather_code";
 
 //save last updated vals
 let lastUpdateVals = ["Berlin, Germany", [52.52437, 52.52437]]
 
+//initialize weather variable here so it stays throughout the program
+let weather = "";
 //current units
 let curunits = 0;
 let curunitsshort = ["C°", "km/h"]
@@ -174,7 +180,7 @@ async function updateLocation(name, coords) {
     locationmsg.textContent = name;
 
     //update weather from api
-    const weather = await getWeather(coords);
+    weather = await getWeather(coords);
     
     //get current date
     const curdate = new Date();
@@ -189,7 +195,7 @@ async function updateLocation(name, coords) {
     datemsg.textContent = day + ", " + month + " " + curdate.getDate() + " " + curdate.getFullYear();
 
     //get current info
-    const current = weather["current"];
+    const current = weather.current;
 
     //put the current temp on the messagebox
     curtemp.textContent = current["temperature_2m"] + "°";
@@ -211,6 +217,9 @@ async function updateLocation(name, coords) {
         let weekDay = new Date(daysInfo.time[i]).toLocaleDateString("en-GB", { weekday: "short"});
         addDailyBox(weekDay, daysInfo.temperature_2m_min[i] + "°", daysInfo.temperature_2m_max[i] + "°", daysInfo.weather_code[i])
     }
+
+    //update the hourly bit
+    updateHourly();
 }
 
 //function to start the listener for changes in the unit selector
@@ -239,7 +248,7 @@ function clearDays() {
 }
 
 //function to create the a daily label box
-function addDailyBox(dayLabel, maxTemp, minTemp, weather_code) {
+function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
     //create the main div for the day box
     const dailyBox = document.createElement("div");
     dailyBox.className = "dailybox";
@@ -271,7 +280,87 @@ function addDailyBox(dayLabel, maxTemp, minTemp, weather_code) {
     dailyContainer.appendChild(dailyBox);
 }
 
+//function to add a hourly box
+function addHourlyBox(weather_code, time, temp) {
+    //create the div
+    const hourBox = document.createElement("div");
+    hourBox.className = "hour";
+
+    //create the time and icon tag
+    const infoMsg = document.createElement("p");
+    infoMsg.textContent = getWeatherEmoji(weather_code) + " " + time
+
+    //create the temperature tag
+    const tempMsg = document.createElement("p");
+    tempMsg.textContent = temp + "°";
+
+    //add the p tags to the div
+    hourBox.append(infoMsg, tempMsg);
+    //add the div to the page   
+    hourlyContainer.appendChild(hourBox);
+}
+//function to clear the hourly boxes
+function clearHourly() {
+    //while their is still a first child in the div
+    while (hourlyContainer.childElementCount > 1) {
+        //remove the last child
+        hourlyContainer.removeChild(hourlyContainer.lastChild);
+    }
+}
+
+//function to update the hourly forecast
+function updateHourly() {
+    //clear any old data
+    clearHourly();
+
+    //get currently selected day
+    const day = daySelect.value;
+    
+    //get cur date as a number
+    let date = new Date();
+    let dayInt = date.getDay();
+
+    //get how many days into the data we need to go
+    let dayOffset = (day-dayInt+7) % 7;
+    
+    //get current hour to find current index
+    let curHour = date.getHours();
+    
+    //calculate the starting index
+    let startIndex = (dayOffset*24) + curHour;
+
+    //get hourly weather data
+    const hours = weather.hourly;
+
+    //loop over 8 times to cover 8 hours
+    for (let i = 0; i < 8; i++) {
+        //get current hour but not in 24hr format
+        let curHourStr = ((curHour+i-1) % 12)+1;
+        //add am or pm to the end
+        if ((curHour+i-1)%24 > 12) {curHourStr += "PM";}
+        else {curHourStr += "AM";}
+
+        let weather_code = hours.weather_code[startIndex+i];
+        let temp = hours.temperature_2m[startIndex+i];
+        //add the hour
+        addHourlyBox(weather_code, curHourStr, temp);
+    }
+    
+    
+}
+
+//function to start the day select listener
+function startDaySelectListener() {
+    daySelect.addEventListener("change", event => {updateHourly()});
+}
+
+//default the day select to the current day
+let date = new Date();
+daySelect.value = date.getDay();
+date = null;
+
 //default to berlin on loading site
 updateLocation("Berlin, Germany", [52.52437, 52.52437])
 startSearchBarListener();
 startUnitSelectorListener();
+startDaySelectListener();

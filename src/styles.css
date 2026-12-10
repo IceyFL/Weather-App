@@ -25,6 +25,8 @@ body {
     margin-right: 20px;
     background-color: #ffffffaa;
     font-weight: bold;
+    border-radius: 5px;
+    width: 70px;
 }
 
 /* style the logo for the navbar */
@@ -161,6 +163,7 @@ body {
     font-size: 26px;
     grid-column-start: 1;
     grid-column-end: -1;
+    margin: 20px 0 0 0;
 }
 /* style the individual daily weather boxes */
 .dailybox {
@@ -191,4 +194,75 @@ body {
 .dailybox .weatherIconDaily {
     font-size: 36px;
     margin: 0 0 15px 0;
+}
+
+/* style the hourly forecast */
+.hourly {
+    background-color: #777777aa;
+    max-width: 450px;
+    margin: 5%;
+    border-radius: 10px;
+    padding: 15px;
+    box-sizing: border-box;
+    color: white;
+}
+.hourly h1 {
+    font-size: 20px;
+    font-weight: normal;
+    margin: 10px 0;
+}
+/* style the day picker select box */
+.hourly select {
+    height: 30px;
+    vertical-align: auto;
+    margin-right: 20px;
+    background-color: #ffffffaa;
+    font-weight: bold;
+    border-radius: 5px;
+    width: 90px;
+    margin: 0;
+}
+/* make the select box and the header be inline */
+.info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.hour {
+    background-color: #ffffff22;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    margin: 10px;
+}
+.hour p {
+    margin: 0;
+    font-size: 22px;
+    white-space: pre-wrap;
+}
+
+/* style the main ui div to make it a left and right grid that will fit if there is space */
+.mainui {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: 90%;
+    margin: 0 auto;
+    align-items: start;
+}
+
+/* if screen width over 900px, move the hourly forecast to the right rather than below */
+@media (min-width: 900px) {
+    /* set the width of the hourly temp to a fixed width, and lets the rest of the page scale automatically */
+    .mainui {
+        grid-template-columns: minmax(0, 1fr) 380px;
+    }
+
+    /* make it fill the space */
+    .hourly {
+        max-width: none;
+        margin: 0;
+    }
 }

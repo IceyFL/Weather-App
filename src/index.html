@@ -33,44 +33,61 @@
             </div>
         </div>
 
-        <!-- add a div for the main temperature and location display -->
-         <div class="mainDisplay">
-            <div id="messages">
-                <h2 id="locationMsg">Berlin, Germany</h2>
-                <p id="dateMsg">Test 2</p>
+        <!-- make a main ui grid for layout -->
+        <div class="mainui">
+            <!-- make this one div as it should all be on the left -->
+            <div>
+                <!-- add a div for the main temperature and location display -->
+                <div class="mainDisplay">
+                    <div id="messages">
+                        <h2 id="locationMsg">Berlin, Germany</h2>
+                        <p id="dateMsg">Test 2</p>
+                    </div>
+                    <h1 id="curtemp">20°</h1>
+                </div>
+
+                <!-- div for the extra current info -->
+                <div class="extrainfo">
+                    <!-- create a seperate div for each info box -->
+                    <div class="extrainfobox">
+                        <h2>Feels Like</h2>
+                        <h1 id="feelslike">18</h1>
+                    </div>
+                    <div class="extrainfobox">
+                        <h2>Humidity</h2>
+                        <h1 id="humidity">18%</h1>
+                    </div>
+                    <div class="extrainfobox">
+                        <h2>Wind</h2>
+                        <h1 id="wind">14km/h</h1>
+                    </div>
+                    <div class="extrainfobox">
+                        <h2>Precipitation</h2>
+                        <h1 id="precipitation">0mm</h1>
+                    </div>
+                </div>
+
+                <!-- div for the daily forecast -->
+                <div id="daily" class="daily">
+                    <h1>Daily forecast</h1>
+                </div>
             </div>
-            <h1 id="curtemp">20°</h1>
-        </div>
 
-        <!-- div for the extra current info -->
-         <div class="extrainfo">
-            <!-- create a seperate div for each info box -->
-             <div class="extrainfobox">
-                <h2>Feels Like</h2>
-                <h1 id="feelslike">18</h1>
-             </div>
-             <div class="extrainfobox">
-                <h2>Humidity</h2>
-                <h1 id="humidity">18%</h1>
-             </div>
-             <div class="extrainfobox">
-                <h2>Wind</h2>
-                <h1 id="wind">14km/h</h1>
-             </div>
-             <div class="extrainfobox">
-                <h2>Precipitation</h2>
-                <h1 id="precipitation">0mm</h1>
-             </div>
-        </div>
-
-        <!-- div for the daily forecast -->
-        <div id="daily" class="daily">
-            <h1>Daily forecast</h1>
-        </div>
-
-        <!-- div for the hourly forecast -->
-        <div class="hourly">
-            
+            <!-- div for the hourly forecast -->
+            <div id="hourly" class="hourly">
+                <div class="info">
+                    <h1>Hourly Forecast</h1>
+                    <select id="dayselect">
+                        <option value="1">Monday</option>
+                        <option value="2">Tuesday</option>
+                        <option value="3">Wednesday</option>
+                        <option value="4">Thursday</option>
+                        <option value="5">Friday</option>
+                        <option value="6">Saturday</option>
+                        <option value="0">Sunday</option>
+                    </select>
+                </div>
+            </div>
         </div>
     </main>
     <script src="main.js"></script>
