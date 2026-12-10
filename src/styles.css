@@ -187,3 +187,8 @@ body {
     margin: 0 10px;
     margin-top: auto;
 }
+/* style the weather icon to be larger */
+.dailybox .weatherIconDaily {
+    font-size: 36px;
+    margin: 0 0 15px 0;
+}

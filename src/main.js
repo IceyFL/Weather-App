@@ -15,6 +15,8 @@ const humiditybox = document.getElementById("humidity");
 const windbox = document.getElementById("wind");
 //get precipitation box
 const precipbox = document.getElementById("precipitation");
+//get the box that contains all the days
+const dailyContainer = document.getElementById("daily");
 
 //api link for cities sugggestions 
 const citiesAPI = "https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&googsrc=ai-uk&name="
@@ -27,6 +29,39 @@ let lastUpdateVals = ["Berlin, Germany", [52.52437, 52.52437]]
 //current units
 let curunits = 0;
 let curunitsshort = ["C°", "km/h"]
+
+
+//list of weather codes and corresponding icons
+const weatherEmojis = {
+    0: "☀️",  // Clear sky
+    1: "🌤️",  // Mainly clear
+    2: "⛅",  // Partly cloudy
+    3: "☁️",  // Overcast
+    45: "🌫️", // Fog
+    48: "🌫️", // Rime fog
+    51: "🌦️", // Light drizzle
+    53: "🌦️", // Moderate drizzle
+    55: "🌧️", // Dense drizzle
+    61: "🌧️", // Slight rain
+    63: "🌧️", // Moderate rain
+    65: "🌧️", // Heavy rain
+    71: "❄️", // Slight snow
+    73: "❄️", // Moderate snow
+    75: "❄️", // Heavy snow
+    77: "🌨️", // Snow grains
+    80: "🌦️", // Slight rain showers
+    81: "🌦️", // Moderate rain showers
+    82: "⛈️", // Violent rain showers
+    85: "🌨️", // Slight snow showers
+    86: "🌨️", // Heavy snow showers
+    95: "⛈️", // Thunderstorm
+    96: "⛈️", // Thunderstorm with slight hail
+    99: "⛈️"  // Thunderstorm with heavy hail
+};
+//function to quickly get the relevant emoji
+function getWeatherEmoji(code) {
+    return weatherEmojis[code] ?? "🌡️";
+}
 
 //function to clear the suggestions box
 function clearSuggestions() {
@@ -165,13 +200,16 @@ async function updateLocation(name, coords) {
     windbox.textContent = current["wind_speed_10m"] + curunitsshort[1];
     precipbox.textContent = current["precipitation"] + "mm";
     
+
+    //clear the previous days from previous location
+    clearDays();
     //get days
     const daysInfo = weather["daily"];
     //foreach day in the api return add it to the website
     for (let i = 0; i < daysInfo.time.length; i++) {
         //get weekday
         let weekDay = new Date(daysInfo.time[i]).toLocaleDateString("en-GB", { weekday: "short"});
-        addDailyBox(weekDay, daysInfo.temperature_2m_min[i] + "°", daysInfo.temperature_2m_max[i] + "°")
+        addDailyBox(weekDay, daysInfo.temperature_2m_min[i] + "°", daysInfo.temperature_2m_max[i] + "°", daysInfo.weather_code[i])
     }
 }
 
@@ -191,13 +229,17 @@ function startUnitSelectorListener() {
     });
 }
 
+//function to clear all the days in the daily box
+function clearDays() {
+    //while the daily is not empty
+    while (dailyContainer.childElementCount > 1) {
+        //remove last child from the box
+        dailyContainer.removeChild(dailyContainer.lastChild);
+    }
+}
 
 //function to create the a daily label box
-function addDailyBox(dayLabel, maxTemp, minTemp) {
-
-    const dailyContainer = document.getElementById("daily");
-    if (!dailyContainer) return;
-
+function addDailyBox(dayLabel, maxTemp, minTemp, weather_code) {
     //create the main div for the day box
     const dailyBox = document.createElement("div");
     dailyBox.className = "dailybox";
@@ -205,6 +247,11 @@ function addDailyBox(dayLabel, maxTemp, minTemp) {
     //create the heading for the days name
     const heading = document.createElement("h1");
     heading.textContent = dayLabel;
+
+    //create the weather icon
+    const weathericon = document.createElement("h1");
+    weathericon.className = "weatherIconDaily";
+    weathericon.textContent = getWeatherEmoji(weather_code);
 
     //create the minmax div
     const minmax = document.createElement("div");
@@ -220,7 +267,7 @@ function addDailyBox(dayLabel, maxTemp, minTemp) {
 
     //add them all to the correct parents
     minmax.append(maxP, minP);
-    dailyBox.append(heading, minmax);
+    dailyBox.append(heading, weathericon, minmax);
     dailyContainer.appendChild(dailyBox);
 }
 
