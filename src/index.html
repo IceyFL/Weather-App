@@ -10,22 +10,22 @@
     <script src="main.js" defer></script>
   </head>
   <body>
-    <!-- create the navbar -->
     <header class="nav-bar">
       <!-- logo -->
       <img src="assets/logo.png" id="logo" alt="Weather App" />
-      <!-- units select box -->
       <div>
-        <p id="status">Not loaded</p>
+        <p role="status" id="status">Not loaded</p>
         <span id="cur-mode" aria-hidden="true">🌙</span>
         <!-- switch rather than checkbox-->
-        <label class="switch"
-          >Dark Mode Checkbox
+        <label class="switch">
+          <span class="visually-hidden">Dark Mode</span>
           <input role="switch" type="checkbox" id="light-switch" />
           <span class="slider"></span>
         </label>
 
-        <label for="unit-selector">Unit Selection</label>
+        <label class="visually-hidden" for="unit-selector"
+          >Select Measurement Units</label
+        >
         <select id="unit-selector">
           <option>Metric</option>
           <option>Imperial</option>
@@ -36,21 +36,23 @@
     <main>
       <!-- message to user if javascript is disabled -->
       <noscript
-        ><h1 style="color: white">
+        ><p style="color: white">
           Javscript disabled: Cannot load weather
-        </h1></noscript
+        </p></noscript
       >
       <h1 id="welcome-message">How's the sky looking today?</h1>
 
       <!-- searchbar -->
       <form role="search" id="search-bar">
-        <label for="search-box">Location Search Box</label>
+        <label class="visually-hidden" for="search-box"
+          >Search for a place</label
+        >
         <input
           type="search"
           id="search-box"
           placeholder="Search for a place..."
         />
-        <button type="submit">Search</button>
+        <button type="button">Search</button>
         <ul id="suggestion-box" class="suggestions"></ul>
       </form>
 
@@ -70,37 +72,39 @@
 
           <!-- div for the extra current info -->
           <section class="extra-info">
-            <!-- create a seperate div for each info box -->
-            <dl class="extra-info-box">
-              <dt>Feels Like</dt>
-              <dd id="feels-like"></dd>
-            </dl>
-            <dl class="extra-info-box">
-              <dt>Humidity</dt>
-              <dd id="humidity"></dd>
-            </dl>
-            <dl class="extra-info-box">
-              <dt>Wind</dt>
-              <dd id="wind"></dd>
-            </dl>
-            <dl class="extra-info-box">
-              <dt>Precipitation</dt>
-              <dd id="precipitation"></dd>
+            <dl>
+              <!-- create a seperate div for each info box -->
+              <div class="extra-info-box">
+                <dt>Feels Like</dt>
+                <dd id="feels-like"></dd>
+              </div>
+              <div class="extra-info-box">
+                <dt>Humidity</dt>
+                <dd id="humidity"></dd>
+              </div>
+              <div class="extra-info-box">
+                <dt>Wind</dt>
+                <dd id="wind"></dd>
+              </div>
+              <div class="extra-info-box">
+                <dt>Precipitation</dt>
+                <dd id="precipitation"></dd>
+              </div>
             </dl>
           </section>
 
-          <!-- div for the daily forecast -->
+          <!-- daily forecast -->
           <section id="daily" class="daily">
             <h2>Daily forecast</h2>
             <ol id="days-container"></ol>
           </section>
         </div>
 
-        <!-- div for the hourly forecast -->
+        <!-- hourly forecast -->
         <section id="hourly" class="hourly">
           <div class="info">
             <h2>Hourly Forecast</h2>
-            <label for="day-select">Day Selector</label>
+            <label class="visually-hidden" for="day-select">Select a day</label>
             <select id="day-select">
               <option value="1">Monday</option>
               <option value="2">Tuesday</option>

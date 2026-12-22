@@ -39,13 +39,13 @@ const weatherAPI =
   "https://api.open-meteo.com/v1/forecast?daily=temperature_2m_max,temperature_2m_min,weather_code&current=apparent_temperature,temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&hourly=temperature_2m,weather_code";
 
 //save last updated vals
-let lastUpdateVals = ["Berlin, Germany", [52.52437, 52.52437]];
+let lastUpdateVals = ["Berlin, Germany", [52.52437, 13.41053]];
 
 //initialize weather variable here so it stays throughout the program
 let weather = "";
 //current units
 let curunits = 0;
-let curunitsshort = ["C°", "km/h"];
+let curunitsshort = ["°C", "kmh"];
 
 //list of weather codes and corresponding icons
 const weatherEmojis = {
@@ -85,10 +85,12 @@ function clearSuggestions() {
 }
 
 //function to add a suggestin to the suggestionbox list
-function addSuggestion(suggestionStr, suggestionID) {
+function addSuggestion(suggestionStr, suggestionID, clickable=true) {
   //create an object from the suggestion
   let suggestion = document.createElement("li");
   let suggestionButton = document.createElement("button");
+  suggestionButton.type = "button";
+  suggestionButton.disabled = !clickable;
   suggestionButton.textContent = suggestionStr;
   suggestion.id = suggestionID;
   //append text to the suggestion li
@@ -140,7 +142,7 @@ async function startSearchBarListener() {
   searchform.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    //check if that keypress was the enter key
+    //check that the searchbar isnt empty, to not send useless request
     if (searchbar.value != "") {
       //clear old suggestions
       clearSuggestions();
@@ -156,7 +158,7 @@ async function startSearchBarListener() {
           );
         });
       } else {
-        addSuggestion("No Sugestions Found");
+        addSuggestion("No Sugestions Found", null, false);
       }
     }
   });
@@ -205,6 +207,7 @@ async function updateLocation(name, coords) {
     status.textContent = "Showing " + name;
   } else {
     status.textContent = "Error loading weather.";
+    return;
   }
 
   //get current date
@@ -228,11 +231,11 @@ async function updateLocation(name, coords) {
     getWeatherInfo(current["weather_code"])[0] +
     " " +
     current["temperature_2m"] +
-    "°";
+    curunitsshort[0];
   curDesc.textContent = getWeatherInfo(current["weather_code"])[1];
 
   //update the current extra info boxes
-  feelslikebox.textContent = current["apparent_temperature"] + "°";
+  feelslikebox.textContent = current["apparent_temperature"] + curunitsshort[0];
   humiditybox.textContent = current["relative_humidity_2m"] + "%";
   windbox.textContent = current["wind_speed_10m"] + curunitsshort[1];
   precipbox.textContent = current["precipitation"] + "mm";
@@ -249,8 +252,8 @@ async function updateLocation(name, coords) {
     });
     addDailyBox(
       weekDay,
-      daysInfo.temperature_2m_min[i] + "°",
-      daysInfo.temperature_2m_max[i] + "°",
+      daysInfo.temperature_2m_min[i] + curunitsshort[0],
+      daysInfo.temperature_2m_max[i] + curunitsshort[0],
       daysInfo.weather_code[i],
     );
   }
@@ -266,11 +269,11 @@ function startUnitSelectorListener() {
     if (unitselect.value == "Imperial") {
       //imperial selected
       curunits = 1;
-      curunitsshort = ["F°", "mp/h"];
+      curunitsshort = ["°F", "mph"];
     } else {
       //metric selected
       curunits = 0;
-      curunitsshort = ["C°", "km/h"];
+      curunitsshort = ["°C", "kmh"];
     }
     //refresh with the new units
     updateLocation(lastUpdateVals[0], lastUpdateVals[1]);
@@ -288,7 +291,7 @@ function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
   const dailyBox = `
   <li class="daily-box">
     <h3>${dayLabel}</h3>
-    <p class="weather-icon-daily">${icon}</p>
+    <p class="weather-icon-daily" style="aria-hidden='true';">${icon}</p>
     <p class="weather-desc-daily">${desc}</p>
     <div class="min-max">
       <p>${maxTemp}</p>
@@ -304,9 +307,10 @@ function addHourlyBox(weather_code, time, temp) {
   const [icon, desc] = getWeatherInfo(weather_code);
   //create the div
   const hourBox = `<li class="hour">
-    <h3>${icon} ${time}</h3>
-    <p style="font-size:18px;">${desc}</p>
-    <p>${temp}°</p>
+    <p style="aria-hidden='true'">${icon}</p>
+    <h3>${time}</h3>
+    <p>${desc}</p>
+    <p>${temp}${curunitsshort[0]}</p>
   </li>`;
 
   //add the div to the page
@@ -399,6 +403,7 @@ if (darkMode) {
   //default lightswitch to one
   lightswitch.click();
 } else {
+  lightindic.textContent = "☀️";
   document.documentElement.dataset.theme = "light";
 }
 
