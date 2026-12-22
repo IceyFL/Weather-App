@@ -10,6 +10,14 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
+#status {
+  color:white;
+  font-size: bold;
+  background: #555a;
+  padding: 10px;
+  border-radius: 10px;
+}
+
 /* make labels invisible on screen */
 label {
   font-size: 0;

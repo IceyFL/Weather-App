@@ -24,6 +24,8 @@ const precipbox = document.getElementById("precipitation");
 const dailyContainer = document.getElementById("days-container");
 //get the box that contains all the hours
 const hourlyContainer = document.getElementById("hourly-container");
+//get the status message
+const status = document.getElementById("status");
 
 //get the dark mode indicator and switch
 const lightindic = document.getElementById("cur-mode");
@@ -153,6 +155,8 @@ async function startSearchBarListener() {
             element.latitude + "," + element.longitude,
           );
         });
+      } else {
+        addSuggestion("No Sugestions Found");
       }
     }
   });
@@ -188,12 +192,20 @@ async function getWeather(coords) {
 
 //function to update the UI with the new location
 async function updateLocation(name, coords) {
+  //update status
+  status.textContent = "Loading...";
   //get location message and update to the new location
   const locationmsg = document.getElementById("location-msg");
   locationmsg.textContent = name;
 
   //update weather from api
   weather = await getWeather(coords);
+  if (weather) {
+  //update status
+  status.textContent = "Showing " + name;
+  } else {
+    status.textContent = "Error loading weather.";
+  }
 
   //get current date
   const curdate = new Date();
@@ -385,6 +397,15 @@ function startDaySelectListener() {
   });
 }
 
+//function to check if user has dark or light mode
+function getUserMode(){
+    const preferredMode = window.matchMedia("(prefers-color-scheme: dark)")["matches"];
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme !== null) {return savedTheme=="dark";}
+
+    return preferredMode;
+}
+
 //default the day select to the current day
 let date = new Date();
 daySelect.value = date.getDay();
@@ -396,8 +417,17 @@ startSearchBarListener();
 startUnitSelectorListener();
 startDaySelectListener();
 
-//default lightswitch to one
-lightswitch.click();
+
+//set the correct mode light/dark
+let darkMode = getUserMode();
+
+//if user wants dark mode
+if (darkMode) {
+    //default lightswitch to one
+    lightswitch.click();
+} else {
+    document.documentElement.dataset.theme = "light";
+}
 
 //add listener for the lightswitch
 lightswitch.addEventListener("click", function () {
@@ -406,9 +436,11 @@ lightswitch.addEventListener("click", function () {
     //set to dark mode
     document.documentElement.dataset.theme = "dark";
     lightindic.textContent = "🌙";
+    localStorage.setItem("theme", "dark");
   } else {
     //if switch off set to light mode
     document.documentElement.dataset.theme = "light";
     lightindic.textContent = "☀️";
+    localStorage.setItem("theme", "light");
   }
 });
