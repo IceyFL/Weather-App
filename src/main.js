@@ -19,9 +19,9 @@ const windbox = document.getElementById("wind");
 //get precipitation box
 const precipbox = document.getElementById("precipitation");
 //get the box that contains all the days
-const dailyContainer = document.getElementById("daily");
+const dailyContainer = document.getElementById("days-container");
 //get the box that contains all the hours
-const hourlyContainer = document.getElementById("hourly");
+const hourlyContainer = document.getElementById("hourly-container");
 
 //get the dark mode indicator and switch
 const lightindic = document.getElementById("cur-mode");
@@ -77,21 +77,18 @@ function getWeatherEmoji(code) {
 
 //function to clear the suggestions box
 function clearSuggestions() {
-  //loop until all suggestions gone
-  while (suggestionbox.firstChild) {
-    //delete last child
-    suggestionbox.removeChild(suggestionbox.lastChild);
-  }
+  suggestionbox.replaceChildren();
 }
 
 //function to add a suggestin to the suggestionbox list
 function addSuggestion(suggestionStr, suggestionID) {
   //create an object from the suggestion
   let suggestion = document.createElement("li");
-  let suggestionText = document.createTextNode(suggestionStr);
+  let suggestionButton = document.createElement("button");
+  suggestionButton.textContent = suggestionStr;
   suggestion.id = suggestionID;
   //append text to the suggestion li
-  suggestion.appendChild(suggestionText);
+  suggestion.appendChild(suggestionButton);
 
   //add suggestion as a child
   suggestionbox.appendChild(suggestion);
@@ -266,11 +263,7 @@ function startUnitSelectorListener() {
 
 //function to clear all the days in the daily box
 function clearDays() {
-  //while the daily is not empty
-  while (dailyContainer.childElementCount > 1) {
-    //remove last child from the box
-    dailyContainer.removeChild(dailyContainer.lastChild);
-  }
+  dailyContainer.replaceChildren();
 }
 
 //function to create the a daily label box
@@ -309,7 +302,7 @@ function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
 //function to add a hourly box
 function addHourlyBox(weather_code, time, temp) {
   //create the div
-  const hourBox = document.createElement("ul");
+  const hourBox = document.createElement("li");
   hourBox.className = "hour";
 
   //create the time and icon tag
@@ -327,11 +320,8 @@ function addHourlyBox(weather_code, time, temp) {
 }
 //function to clear the hourly boxes
 function clearHourly() {
-  //while their is still a first child in the div
-  while (hourlyContainer.childElementCount > 1) {
-    //remove the last child
-    hourlyContainer.removeChild(hourlyContainer.lastChild);
-  }
+  //remove all the children
+  hourlyContainer.replaceChildren();
 }
 
 //function to update the hourly forecast
