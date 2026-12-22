@@ -6,37 +6,50 @@
     <title>Weather App</title>
 
     <link rel="stylesheet" href="styles.css" />
+
+    <script src="main.js" defer></script>
   </head>
   <body>
     <!-- create the navbar -->
     <header class="nav-bar">
-    <!-- logo -->
-    <img src="assets/logo.png" id="logo" alt="Weather App" />
-    <!-- units select box -->
-    <div>
+      <!-- logo -->
+      <img src="assets/logo.png" id="logo" alt="Weather App" />
+      <!-- units select box -->
+      <div>
         <p id="status">Not loaded</p>
         <span id="cur-mode" aria-hidden="true">🌙</span>
         <!-- switch rather than checkbox-->
-        <label class="switch">Dark Mode Checkbox
-        <input role="switch" type="checkbox" id="light-switch" />
-        <span class="slider"></span>
+        <label class="switch"
+          >Dark Mode Checkbox
+          <input role="switch" type="checkbox" id="light-switch" />
+          <span class="slider"></span>
         </label>
 
         <label for="unit-selector">Unit Selection</label>
         <select id="unit-selector">
-        <option>Metric</option>
-        <option>Imperial</option>
+          <option>Metric</option>
+          <option>Imperial</option>
         </select>
-    </div>
+      </div>
     </header>
 
     <main>
+      <!-- message to user if javascript is disabled -->
+      <noscript
+        ><h1 style="color: white">
+          Javscript disabled: Cannot load weather
+        </h1></noscript
+      >
       <h1 id="welcome-message">How's the sky looking today?</h1>
 
       <!-- searchbar -->
       <form role="search" id="search-bar">
         <label for="search-box">Location Search Box</label>
-        <input type="text" id="search-box" placeholder="Search for a place..." />
+        <input
+          type="search"
+          id="search-box"
+          placeholder="Search for a place..."
+        />
         <button type="submit">Search</button>
         <ul id="suggestion-box" class="suggestions"></ul>
       </form>
@@ -58,29 +71,29 @@
           <!-- div for the extra current info -->
           <section class="extra-info">
             <!-- create a seperate div for each info box -->
-            <div class="extra-info-box">
-              <h3>Feels Like</h3>
-              <p id="feels-like"></p>
-            </div>
-            <div class="extra-info-box">
-              <h3>Humidity</h3>
-              <p id="humidity"></p>
-            </div>
-            <div class="extra-info-box">
-              <h3>Wind</h3>
-              <p id="wind"></p>
-            </div>
-            <div class="extra-info-box">
-              <h3>Precipitation</h3>
-              <p id="precipitation"></p>
-            </div>
+            <dl class="extra-info-box">
+              <dt><h3>Feels Like</h3></dt>
+              <dd id="feels-like"></dd>
+            </dl>
+            <dl class="extra-info-box">
+              <dt><h3>Humidity</h3></dt>
+              <dd id="humidity"></dd>
+            </dl>
+            <dl class="extra-info-box">
+              <dt><h3>Wind</h3></dt>
+              <dd id="wind"></dd>
+            </dl>
+            <dl class="extra-info-box">
+              <dt><h3>Precipitation</h3></dt>
+              <dd id="precipitation"></dd>
+            </dl>
           </section>
 
           <!-- div for the daily forecast -->
-          <div id="daily" class="daily">
+          <section id="daily" class="daily">
             <h2>Daily forecast</h2>
-            <li id="days-container"></li>
-          </div>
+            <ol id="days-container"></ol>
+          </section>
         </div>
 
         <!-- div for the hourly forecast -->
@@ -98,10 +111,9 @@
               <option value="0">Sunday</option>
             </select>
           </div>
-          <ul id="hourly-container"></ul>
+          <ol id="hourly-container"></ol>
         </section>
       </div>
     </main>
-    <script src="main.js"></script>
   </body>
 </html>

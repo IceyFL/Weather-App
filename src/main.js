@@ -201,8 +201,8 @@ async function updateLocation(name, coords) {
   //update weather from api
   weather = await getWeather(coords);
   if (weather) {
-  //update status
-  status.textContent = "Showing " + name;
+    //update status
+    status.textContent = "Showing " + name;
   } else {
     status.textContent = "Error loading weather.";
   }
@@ -212,12 +212,13 @@ async function updateLocation(name, coords) {
 
   //get the date message
   const datemsg = document.getElementById("date-msg");
-  //get the day and month
-  let day = curdate.toLocaleDateString("en-GB", { weekday: "long" });
-  let month = curdate.toLocaleDateString("en-gb", { month: "short" });
   //add the text to it
-  datemsg.textContent =
-    day + ", " + month + " " + curdate.getDate() + " " + curdate.getFullYear();
+  datemsg.dateTime = curdate.toISOString().slice(0, 10); // e.g. "2026-12-22"
+  datemsg.textContent = curdate.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
   //get current info
   const current = weather.current;
@@ -228,7 +229,7 @@ async function updateLocation(name, coords) {
     " " +
     current["temperature_2m"] +
     "°";
-    curDesc.textContent = getWeatherInfo(current["weather_code"])[1];
+  curDesc.textContent = getWeatherInfo(current["weather_code"])[1];
 
   //update the current extra info boxes
   feelslikebox.textContent = current["apparent_temperature"] + "°";
@@ -284,7 +285,7 @@ function clearDays() {
 //function to create the a daily label box
 function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
   //create the main div for the day box
-  const dailyBox = document.createElement("ul");
+  const dailyBox = document.createElement("li");
   dailyBox.className = "daily-box";
 
   //create the heading for the days name
@@ -297,7 +298,7 @@ function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
   weathericon.textContent = getWeatherInfo(weather_code)[0];
 
   const weatherDesc = document.createElement("p");
-  weatherDesc.className = "weather-desc-daily"
+  weatherDesc.className = "weather-desc-daily";
   weatherDesc.textContent = getWeatherInfo(weather_code)[1];
 
   //create the minmax div
@@ -330,7 +331,7 @@ function addHourlyBox(weather_code, time, temp) {
 
   //create the weather desc
   const weatherDesc = document.createElement("p");
-  weatherDesc.textContent = getWeatherInfo(weather_code)[1]
+  weatherDesc.textContent = getWeatherInfo(weather_code)[1];
   weatherDesc.style.fontSize = "18px";
 
   //create the temperature tag
@@ -398,12 +399,16 @@ function startDaySelectListener() {
 }
 
 //function to check if user has dark or light mode
-function getUserMode(){
-    const preferredMode = window.matchMedia("(prefers-color-scheme: dark)")["matches"];
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme !== null) {return savedTheme=="dark";}
+function getUserMode() {
+  const preferredMode = window.matchMedia("(prefers-color-scheme: dark)")[
+    "matches"
+  ];
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme !== null) {
+    return savedTheme == "dark";
+  }
 
-    return preferredMode;
+  return preferredMode;
 }
 
 //default the day select to the current day
@@ -417,16 +422,15 @@ startSearchBarListener();
 startUnitSelectorListener();
 startDaySelectListener();
 
-
 //set the correct mode light/dark
 let darkMode = getUserMode();
 
 //if user wants dark mode
 if (darkMode) {
-    //default lightswitch to one
-    lightswitch.click();
+  //default lightswitch to one
+  lightswitch.click();
 } else {
-    document.documentElement.dataset.theme = "light";
+  document.documentElement.dataset.theme = "light";
 }
 
 //add listener for the lightswitch

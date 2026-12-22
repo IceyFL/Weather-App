@@ -11,7 +11,7 @@ body {
 }
 
 #status {
-  color:white;
+  color: white;
   font-size: bold;
   background: #555a;
   padding: 10px;
@@ -75,21 +75,21 @@ label {
   margin: 30px 0;
   position: relative;
 }
-#search-bar button[type=submit] {
-    border-radius: 10px;
-    height: 40px;
-    width: 70px;
-    font-weight: bold;
-    outline: none;
-    border: 2px solid gray
+#search-bar button[type="submit"] {
+  border-radius: 10px;
+  height: 40px;
+  width: 70px;
+  font-weight: bold;
+  outline: none;
+  border: 2px solid gray;
 }
-#search-bar button:hover[type=submit],
-#search-bar button:focus[type=submit] {
-    background-color: lightgray;
-    outline: none;
+#search-bar button:hover[type="submit"],
+#search-bar button:focus[type="submit"] {
+  background-color: lightgray;
+  outline: none;
 }
 #search-box {
-    anchor-name: --search-input;
+  anchor-name: --search-input;
   padding: 8px;
   width: 300px;
   border-radius: 5px;
@@ -116,11 +116,11 @@ label {
 }
 
 .suggestions {
-    position-anchor: --search-input;
-      top: anchor(bottom);
+  position-anchor: --search-input;
+  top: anchor(bottom);
   left: anchor(left);
   width: anchor-size(width);
-    list-style: none;
+  list-style: none;
   margin: 0;
   padding: 0;
   position: absolute;
@@ -189,12 +189,14 @@ label {
   min-width: 180px;
   min-height: 120px;
   max-height: 120px;
+  padding-top: 10px;
 }
-.extra-info-box h2 {
+.extra-info-box dd {
   font-size: 20px;
   font-weight: normal;
+  margin: 0;
 }
-.extra-info-box h1 {
+.extra-info-box dt {
   font-weight: 400;
 }
 
