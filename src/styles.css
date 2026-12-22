@@ -1,340 +1,360 @@
 /* set variables to be used throughout */
 :root {
-    --backgroundColor: rgb(75, 0, 80);
-    --mainColor: rgb(156, 61, 234);
+  --backgroundColor: rgb(75, 0, 80);
+  --mainColor: rgb(156, 61, 234);
 }
 
 body {
-    /* set the background color */
-    background: var(--backgroundColor);
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* set the background color */
+  background: var(--backgroundColor);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* make labels invisible on screen */
+label {
+  font-size: 0;
+  color: transparent;
+  margin: 0;
 }
 
 /* navbar styling */
 .navbar {
-    height: 40px;
-    width: 100%;
-    position: relative;
-    justify-content: flex-end;
-    display: flex;
-    margin-top: 20px;
-    align-items: center;
+  height: 40px;
+  width: 100%;
+  position: relative;
+  justify-content: flex-end;
+  display: flex;
+  margin-top: 20px;
+  align-items: center;
 }
 
 .navbar select {
-    height: 30px;
-    vertical-align: auto;
-    margin-right: 20px;
-    background-color: #ffffffaa;
-    font-weight: bold;
-    border-radius: 5px;
-    width: 70px;
+  height: 30px;
+  vertical-align: auto;
+  margin-right: 20px;
+  background-color: #ffffffaa;
+  font-weight: bold;
+  border-radius: 5px;
+  width: 70px;
 }
 
 /* style the logo for the navbar */
 #logo {
-    height: 50px;
-    /* get the logo to be centered while also having the select box on the right */
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+  height: 50px;
+  /* get the logo to be centered while also having the select box on the right */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 /* avoid the switch being out of line */
 .navbar div {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 /* style the welcome message */
 #welcomeMessage {
-    color: white;
-    justify-self: center;
-    margin : 50px 20px 20px 20px;
+  color: white;
+  justify-self: center;
+  margin: 50px 20px 20px 20px;
 }
 
 /* seach bar */
-.searchbar {
-    text-align: center;
-    margin: 30px 0;
-    position: relative;
+#searchbar {
+  text-align: center;
+  margin: 30px 0;
+  position: relative;
+}
+#searchbar button {
+    border-radius: 10px;
+    height: 40px;
+    width: 70px;
+    font-weight: bold;
+    outline: none;
+    border: 2px solid gray
+}
+#searchbar button:hover {
+    background-color: lightgray;
 }
 #searchbox {
-    padding: 8px;
-    width: 300px;
-    border-radius: 5px;
-    background: #777777aa;
-    border: none;
-    color:white;
-    font-size: 18px;
+    anchor-name: --search-input;
+  padding: 8px;
+  width: 300px;
+  border-radius: 5px;
+  background: #777777aa;
+  border: none;
+  color: white;
+  font-size: 18px;
 }
-#searchbox::placeholder{
-    color:white;
+#searchbox::placeholder {
+  color: white;
 }
-.suggestions li ul {
-    background: white;
-    width: 300px;
-    justify-self: center;
-    margin:0;
-    padding: 5px;
-    border: solid black 1px;
+.suggestions li {
+  background: white;
+  width: 300px;
+  justify-self: center;
+  margin: 0;
+  padding: 5px;
+  border: solid black 1px;
 }
 
 .suggestions {
-    position: absolute;
-    justify-self: center;
-    left: 0;
-    right: 0;
+    position-anchor: --search-input;
+      top: anchor(bottom);
+  left: anchor(left);
+  width: anchor-size(width);
+    list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  justify-self: center;
 }
 
 /* style the main display of temp and location */
 .mainDisplay {
-    background: var(--mainColor);
-    display: flex;
-    color: white;
-    border-radius: 7px;
-    width: 90%;
-    height: 170px;
-    justify-self: center;
+  background: var(--mainColor);
+  display: flex;
+  color: white;
+  border-radius: 7px;
+  width: 90%;
+  height: 170px;
+  justify-self: center;
 }
 /* center the messages div */
 #messages {
-    align-items: center;
-    margin-left: 7%;
-    /* make it centered in the div */
-    height: 50px;
-    padding: 60px 0;
+  align-items: center;
+  margin-left: 7%;
+  /* make it centered in the div */
+  height: 50px;
+  padding: 60px 0;
 }
 /* style the location message */
 #locationMsg {
-    font-size: 20px;
-    align-self: center;
-    margin: 0 10px 0 0;
+  font-size: 20px;
+  align-self: center;
+  margin: 0 10px 0 0;
 }
 /* style the date message */
 #dateMsg {
-    align-self:center;
-    margin: 0;
+  align-self: center;
+  margin: 0;
 }
 /* style the current temperature display */
 #curtemp {
-    align-self: center;
-    font-size: clamp(22px, 10vw, 60px);
-    font-weight: normal;
-    margin-left: auto;
-    margin-right: 7%;
-    white-space: nowrap;
-    text-align: center;
-    min-width: 0;
+  align-self: center;
+  font-size: clamp(22px, 10vw, 60px);
+  font-weight: normal;
+  margin-left: auto;
+  margin-right: 7%;
+  white-space: nowrap;
+  text-align: center;
+  min-width: 0;
 }
 
 /* make the extra info box into a auto resizing grid */
 .extrainfo {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 24px;
-    margin: 20px auto;
-    margin-top: 30px;
-    width: 90%;
-    box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+  margin: 20px auto;
+  margin-top: 30px;
+  width: 90%;
+  box-sizing: border-box;
 }
 
 /* style the extra info box */
 .extrainfobox {
-    color: white;
-    background-color: #777777aa;
-    padding: 0 20px;
-    border-radius: 8px;
-    box-sizing: border-box;
-    min-width: 180px;
-    min-height: 120px;
-    max-height: 120px;
+  color: white;
+  background-color: #777777aa;
+  padding: 0 20px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  min-width: 180px;
+  min-height: 120px;
+  max-height: 120px;
 }
 .extrainfobox h2 {
-    font-size: 20px;
-    font-weight: normal;
+  font-size: 20px;
+  font-weight: normal;
 }
 .extrainfobox h1 {
-    font-weight:400;
+  font-weight: 400;
 }
-
 
 /* style the daily weather div */
 .daily {
-    color: white;
-    width: 90%;
-    margin: 20px auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 20px;
+  color: white;
+  width: 90%;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 20px;
 }
 /* style the subheading */
 .daily h1 {
-    font-weight: normal;
-    font-size: 26px;
-    grid-column-start: 1;
-    grid-column-end: -1;
-    margin: 20px 0 0 0;
+  font-weight: normal;
+  font-size: 26px;
+  grid-column-start: 1;
+  grid-column-end: -1;
+  margin: 20px 0 0 0;
 }
 /* style the individual daily weather boxes */
 .dailybox {
-    text-align: center;
-    border-radius: 8px;
-    background-color: #777777aa;
-    border-radius: 8px;
-    max-width: 120px;
-    min-height: 140px;
-    padding:  10px 0;
+  text-align: center;
+  border-radius: 8px;
+  background-color: #777777aa;
+  border-radius: 8px;
+  max-width: 120px;
+  min-height: 140px;
+  padding: 10px 0;
 }
 .dailybox h1 {
-    font-weight: normal;
-    font-size: 22px;
+  font-weight: normal;
+  font-size: 22px;
 }
 .dailybox p {
-    margin: 0;
-    font-size: 16px;
+  margin: 0;
+  font-size: 16px;
 }
 /* make the min max be on the same line */
 .minmax {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 10px;
-    margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 10px;
+  margin-top: auto;
 }
 /* style the weather icon to be larger */
 .dailybox .weatherIconDaily {
-    font-size: 36px;
-    margin: 0 0 15px 0;
+  font-size: 36px;
+  margin: 0 0 15px 0;
 }
 
 /* style the hourly forecast */
 .hourly {
-    background-color: #777777aa;
-    max-width: 450px;
-    margin: 5%;
-    border-radius: 10px;
-    padding: 15px;
-    box-sizing: border-box;
-    color: white;
+  background-color: #777777aa;
+  max-width: 450px;
+  margin: 5%;
+  border-radius: 10px;
+  padding: 15px;
+  box-sizing: border-box;
+  color: white;
 }
 .hourly h1 {
-    font-size: 20px;
-    font-weight: normal;
-    margin: 10px 0;
+  font-size: 20px;
+  font-weight: normal;
+  margin: 10px 0;
 }
 /* style the day picker select box */
 .hourly select {
-    height: 30px;
-    vertical-align: auto;
-    margin-right: 20px;
-    background-color: #ffffffaa;
-    font-weight: bold;
-    border-radius: 5px;
-    width: 90px;
-    margin: 0;
+  height: 30px;
+  vertical-align: auto;
+  margin-right: 20px;
+  background-color: #ffffffaa;
+  font-weight: bold;
+  border-radius: 5px;
+  width: 90px;
+  margin: 0;
 }
 /* make the select box and the header be inline */
 .info {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .hour {
-    background-color: #ffffff22;
-    border-radius: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 20px;
-    margin: 10px;
+  background-color: #ffffff22;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  margin: 10px;
 }
 .hour p {
-    margin: 0;
-    font-size: 22px;
-    white-space: pre-wrap;
+  margin: 0;
+  font-size: 22px;
+  white-space: pre-wrap;
 }
 
 /* style the main ui div to make it a left and right grid that will fit if there is space */
 .mainui {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-    width: 90%;
-    margin: 0 auto;
-    align-items: start;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  width: 90%;
+  margin: 0 auto;
+  align-items: start;
 }
 
 /* if screen width over 900px, move the hourly forecast to the right rather than below */
 @media (min-width: 900px) {
-    /* set the width of the hourly temp to a fixed width, and lets the rest of the page scale automatically */
-    .mainui {
-        grid-template-columns: minmax(0, 1fr) 380px;
-    }
+  /* set the width of the hourly temp to a fixed width, and lets the rest of the page scale automatically */
+  .mainui {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
 
-    /* make it fill the space */
-    .hourly {
-        max-width: none;
-        margin: 0;
-    }
+  /* make it fill the space */
+  .hourly {
+    max-width: none;
+    margin: 0;
+  }
 }
 
 /* styling for the light mode dark mode switch */
 span {
-    font-size: 26px;
-    line-height: 1;
+  font-size: 26px;
+  line-height: 1;
 }
-
 
 /* manual light mode switch version */
 :root[data-theme="light"] {
-        /* switch the background colour */
-    body {
-        background-color: lightblue;
-    }
-    /* make the welcome message different colour from the background */
-    #welcomeMessage {
-        color: black;
-    }
-    /* make the search box lighter, and make the tex visible */
-    #searchbox {
-        background-color: #ffffff99;
-        color: black;
-    }
-    /* make sure the placeholder text is also visible */
-    #searchbox::placeholder {
-        color: black;
-    }
-    /* swap all the background of the overlays for a lighter colour */
-    .hourly {
-        background-color: #ffffff99;
-        color: black;
-    }
-    .hour {
-        background-color: #88888855;
-        color: black;
-    }
-    .dailybox {
-        background-color: #ffffff99;
-        color: black;
-    }
-    .extrainfobox {
-        background-color: #ffffff88;
-        color: black;
-    }
-    .mainDisplay {
-        background-color: lightskyblue;
-        color: black;
-    }
-    /* make the daily section subheading black to be visible from background */
-    .daily h1 {
-        color: black;
-    }   
+  /* switch the background colour */
+  body {
+    background-color: lightblue;
+  }
+  /* make the welcome message different colour from the background */
+  #welcomeMessage {
+    color: black;
+  }
+  /* make the search box lighter, and make the tex visible */
+  #searchbox {
+    background-color: #ffffff99;
+    color: black;
+  }
+  /* make sure the placeholder text is also visible */
+  #searchbox::placeholder {
+    color: black;
+  }
+  /* swap all the background of the overlays for a lighter colour */
+  .hourly {
+    background-color: #ffffff99;
+    color: black;
+  }
+  .hour {
+    background-color: #88888855;
+    color: black;
+  }
+  .dailybox {
+    background-color: #ffffff99;
+    color: black;
+  }
+  .extrainfobox {
+    background-color: #ffffff88;
+    color: black;
+  }
+  .mainDisplay {
+    background-color: lightskyblue;
+    color: black;
+  }
+  /* make the daily section subheading black to be visible from background */
+  .daily h1 {
+    color: black;
+  }
 }
 
-
-/* switch */
-
+/* SWITCH (stolen from w3schools😞) */
 /* The switch - the box around the slider */
 .switch {
   position: relative;
@@ -360,8 +380,8 @@ span {
   right: 0;
   bottom: 0;
   background-color: #ccc;
-  -webkit-transition: .4s;
-  transition: .4s;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
   border-radius: 34px;
 }
 
@@ -373,8 +393,8 @@ span {
   left: 4px;
   bottom: 4px;
   background-color: white;
-  -webkit-transition: .4s;
-  transition: .4s;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
   border-radius: 50%;
 }
 

@@ -1,0 +1,5 @@
+Auto detect light and dark mode
+Map API?
+Postcodes? - https://postcodes.io/docs/overview - maybe make the top 3 results cities, and the last 2 postcodes
+also can bias it 1 way, if theres no results
+will only work for uk postcodes i think
