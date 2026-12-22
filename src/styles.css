@@ -12,7 +12,7 @@ body {
 
 #status {
   color: white;
-  font-size: bold;
+  font-weight: bold;
   background: #555a;
   padding: 10px;
   border-radius: 10px;
@@ -37,13 +37,13 @@ label {
 }
 
 .nav-bar select {
-  height: 30px;
+  min-height: 30px;
   vertical-align: auto;
   margin-right: 20px;
   background-color: #ffffffaa;
   font-weight: bold;
   border-radius: 5px;
-  width: 70px;
+  width: auto;
 }
 
 /* style the logo for the navbar */
@@ -77,8 +77,8 @@ label {
 }
 #search-bar button[type="submit"] {
   border-radius: 10px;
-  height: 40px;
-  width: 70px;
+  min-height: 40px;
+  min-width: 70px;
   font-weight: bold;
   outline: none;
   border: 2px solid gray;
@@ -91,19 +91,19 @@ label {
 #search-box {
   anchor-name: --search-input;
   padding: 8px;
-  width: 300px;
+  min-width: 300px;
   border-radius: 5px;
   background: #777777aa;
   border: none;
   color: white;
-  font-size: 18px;
+  font-size: 1.1rem;
 }
 #search-box::placeholder {
   color: white;
 }
 .suggestions button {
   background: white;
-  width: 300px;
+  min-width: 300px;
   justify-self: center;
   margin: 0;
   padding: 5px;
@@ -134,7 +134,7 @@ label {
   color: white;
   border-radius: 7px;
   width: 90%;
-  height: 170px;
+  min-height: 170px;
   justify-self: center;
 }
 /* center the messages div */
@@ -147,7 +147,7 @@ label {
 }
 /* style the location message */
 #location-msg {
-  font-size: 20px;
+  font-size: 1.2rem;
   align-self: center;
   margin: 0 10px 0 0;
 }
@@ -188,11 +188,10 @@ label {
   box-sizing: border-box;
   min-width: 180px;
   min-height: 120px;
-  max-height: 120px;
   padding-top: 10px;
 }
 .extra-info-box dd {
-  font-size: 20px;
+  font-size: 1.3rem;
   font-weight: normal;
   margin: 0;
 }
@@ -218,7 +217,7 @@ label {
 /* style the subheading */
 .daily h2 {
   font-weight: normal;
-  font-size: 26px;
+  font-size: 1.5rem;
   grid-column-start: 1;
   grid-column-end: -1;
   margin: 20px 0 0 0;
@@ -236,11 +235,11 @@ label {
 }
 .daily-box h1 {
   font-weight: normal;
-  font-size: 22px;
+  font-size: 1.4rem;
 }
 .daily-box p {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
 }
 /* make the min max be on the same line */
 .min-max {
@@ -251,13 +250,13 @@ label {
 }
 /* style the weather icon to be larger */
 .daily-box .weather-icon-daily {
-  font-size: 36px;
+  font-size: 2rem;
   margin: 0 0 15px 0;
 }
 /* style the weather description */
 .weather-desc-daily {
   padding-bottom: 10px;
-  font-size: 16px;
+  font-size: 1rem;
   min-height: 40px;
 }
 
@@ -274,20 +273,20 @@ label {
   padding: 0 15px 15px 15px;
   box-sizing: border-box;
 }
-.hourly h1 {
-  font-size: 20px;
+.hourly h2 {
+  font-size: 1.2rem;
   font-weight: normal;
   margin: 0px 0;
 }
 /* style the day picker select box */
 .hourly select {
-  height: 30px;
+  min-height: 30px;
   vertical-align: auto;
   margin-right: 20px;
   background-color: #ffffffaa;
   font-weight: bold;
   border-radius: 5px;
-  width: 90px;
+  width: auto;
   margin: 0;
 }
 /* make the select box and the header be inline */
@@ -308,14 +307,14 @@ label {
 }
 .hour p {
   margin: 0;
-  font-size: 22px;
+  font-size: 1.4rem;
   white-space: pre-wrap;
 }
 
 /* style the main ui div to make it a left and right grid that will fit if there is space */
 .main-ui {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   width: 90%;
   margin: 0 auto;
@@ -326,7 +325,7 @@ label {
 @media (min-width: 900px) {
   /* set the width of the hourly temp to a fixed width, and lets the rest of the page scale automatically */
   .main-ui {
-    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 26rem);
   }
 
   /* make it fill the space */
@@ -338,7 +337,7 @@ label {
 
 /* styling for the light mode dark mode switch */
 span {
-  font-size: 26px;
+  font-size: 1.5rem;
   line-height: 1;
 }
 
@@ -378,12 +377,12 @@ span {
     background-color: #ffffff88;
     color: black;
   }
-  .main-dislay {
+  .main-display {
     background-color: lightskyblue;
     color: black;
   }
   /* make the daily section subheading black to be visible from background */
-  .daily h1 {
+  .daily h2 {
     color: black;
   }
 }
