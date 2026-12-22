@@ -284,64 +284,33 @@ function clearDays() {
 
 //function to create the a daily label box
 function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
-  //create the main div for the day box
-  const dailyBox = document.createElement("li");
-  dailyBox.className = "daily-box";
+  const [icon, desc] = getWeatherInfo(weather_code);
+  const dailyBox = `
+  <li class="daily-box">
+    <h3>${dayLabel}</h3>
+    <p class="weather-icon-daily">${icon}</p>
+    <p class="weather-desc-daily">${desc}</p>
+    <div class="min-max">
+      <p>${maxTemp}</p>
+      <p>${minTemp}</p>
+    </div>
+  </li>`;
 
-  //create the heading for the days name
-  const heading = document.createElement("h3");
-  heading.textContent = dayLabel;
-
-  //create the weather icon
-  const weathericon = document.createElement("p");
-  weathericon.className = "weather-icon-daily";
-  weathericon.textContent = getWeatherInfo(weather_code)[0];
-
-  const weatherDesc = document.createElement("p");
-  weatherDesc.className = "weather-desc-daily";
-  weatherDesc.textContent = getWeatherInfo(weather_code)[1];
-
-  //create the minmax div
-  const minmax = document.createElement("div");
-  minmax.className = "min-max";
-
-  //create the min temp
-  const maxP = document.createElement("p");
-  maxP.textContent = maxTemp;
-
-  //create the max temp
-  const minP = document.createElement("p");
-  minP.textContent = minTemp;
-
-  //add them all to the correct parents
-  minmax.append(maxP, minP);
-  dailyBox.append(heading, weathericon, weatherDesc, minmax);
-  dailyContainer.appendChild(dailyBox);
+  dailyContainer.insertAdjacentHTML("beforeend", dailyBox);
 }
 
 //function to add a hourly box
 function addHourlyBox(weather_code, time, temp) {
+  const [icon, desc] = getWeatherInfo(weather_code);
   //create the div
-  const hourBox = document.createElement("li");
-  hourBox.className = "hour";
+  const hourBox = `<li class="hour">
+    <h3>${icon} ${time}</h3>
+    <p style="font-size:18px;">${desc}</p>
+    <p>${temp}°</p>
+  </li>`;
 
-  //create the time and icon tag
-  const infoMsg = document.createElement("h3");
-  infoMsg.textContent = getWeatherInfo(weather_code)[0] + " " + time;
-
-  //create the weather desc
-  const weatherDesc = document.createElement("p");
-  weatherDesc.textContent = getWeatherInfo(weather_code)[1];
-  weatherDesc.style.fontSize = "18px";
-
-  //create the temperature tag
-  const tempMsg = document.createElement("p");
-  tempMsg.textContent = temp + "°";
-
-  //add the p tags to the div
-  hourBox.append(infoMsg, weatherDesc, tempMsg);
   //add the div to the page
-  hourlyContainer.appendChild(hourBox);
+  hourlyContainer.insertAdjacentHTML("beforeend", hourBox);
 }
 //function to clear the hourly boxes
 function clearHourly() {
