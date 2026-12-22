@@ -18,7 +18,7 @@ label {
 }
 
 /* navbar styling */
-.navbar {
+.nav-bar {
   height: 40px;
   width: 100%;
   position: relative;
@@ -28,7 +28,7 @@ label {
   align-items: center;
 }
 
-.navbar select {
+.nav-bar select {
   height: 30px;
   vertical-align: auto;
   margin-right: 20px;
@@ -48,26 +48,26 @@ label {
 }
 
 /* avoid the switch being out of line */
-.navbar div {
+.nav-bar div {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 /* style the welcome message */
-#welcomeMessage {
+#welcome-message {
   color: white;
   justify-self: center;
   margin: 50px 20px 20px 20px;
 }
 
 /* seach bar */
-#searchbar {
+#search-bar {
   text-align: center;
   margin: 30px 0;
   position: relative;
 }
-#searchbar button {
+#search-bar button {
     border-radius: 10px;
     height: 40px;
     width: 70px;
@@ -75,10 +75,10 @@ label {
     outline: none;
     border: 2px solid gray
 }
-#searchbar button:hover {
+#search-bar button:hover {
     background-color: lightgray;
 }
-#searchbox {
+#search-box {
     anchor-name: --search-input;
   padding: 8px;
   width: 300px;
@@ -88,7 +88,7 @@ label {
   color: white;
   font-size: 18px;
 }
-#searchbox::placeholder {
+#search-box::placeholder {
   color: white;
 }
 .suggestions li {
@@ -113,7 +113,7 @@ label {
 }
 
 /* style the main display of temp and location */
-.mainDisplay {
+.main-display {
   background: var(--mainColor);
   display: flex;
   color: white;
@@ -131,18 +131,18 @@ label {
   padding: 60px 0;
 }
 /* style the location message */
-#locationMsg {
+#location-msg {
   font-size: 20px;
   align-self: center;
   margin: 0 10px 0 0;
 }
 /* style the date message */
-#dateMsg {
+#date-msg {
   align-self: center;
   margin: 0;
 }
 /* style the current temperature display */
-#curtemp {
+#cur-temp {
   align-self: center;
   font-size: clamp(22px, 10vw, 60px);
   font-weight: normal;
@@ -154,7 +154,7 @@ label {
 }
 
 /* make the extra info box into a auto resizing grid */
-.extrainfo {
+.extra-info {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 24px;
@@ -165,7 +165,7 @@ label {
 }
 
 /* style the extra info box */
-.extrainfobox {
+.extra-info-box {
   color: white;
   background-color: #777777aa;
   padding: 0 20px;
@@ -175,11 +175,11 @@ label {
   min-height: 120px;
   max-height: 120px;
 }
-.extrainfobox h2 {
+.extra-info-box h2 {
   font-size: 20px;
   font-weight: normal;
 }
-.extrainfobox h1 {
+.extra-info-box h1 {
   font-weight: 400;
 }
 
@@ -193,7 +193,7 @@ label {
   gap: 20px;
 }
 /* style the subheading */
-.daily h1 {
+.daily h2 {
   font-weight: normal;
   font-size: 26px;
   grid-column-start: 1;
@@ -201,7 +201,7 @@ label {
   margin: 20px 0 0 0;
 }
 /* style the individual daily weather boxes */
-.dailybox {
+.daily-box {
   text-align: center;
   border-radius: 8px;
   background-color: #777777aa;
@@ -210,23 +210,23 @@ label {
   min-height: 140px;
   padding: 10px 0;
 }
-.dailybox h1 {
+.daily-box h1 {
   font-weight: normal;
   font-size: 22px;
 }
-.dailybox p {
+.daily-box p {
   margin: 0;
   font-size: 16px;
 }
 /* make the min max be on the same line */
-.minmax {
+.min-max {
   display: flex;
   justify-content: space-between;
   margin: 0 10px;
   margin-top: auto;
 }
 /* style the weather icon to be larger */
-.dailybox .weatherIconDaily {
+.daily-box .weather-icon-daily {
   font-size: 36px;
   margin: 0 0 15px 0;
 }
@@ -279,7 +279,7 @@ label {
 }
 
 /* style the main ui div to make it a left and right grid that will fit if there is space */
-.mainui {
+.main-ui {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
@@ -291,7 +291,7 @@ label {
 /* if screen width over 900px, move the hourly forecast to the right rather than below */
 @media (min-width: 900px) {
   /* set the width of the hourly temp to a fixed width, and lets the rest of the page scale automatically */
-  .mainui {
+  .main-ui {
     grid-template-columns: minmax(0, 1fr) 380px;
   }
 
@@ -315,16 +315,16 @@ span {
     background-color: lightblue;
   }
   /* make the welcome message different colour from the background */
-  #welcomeMessage {
+  #welcome-message {
     color: black;
   }
   /* make the search box lighter, and make the tex visible */
-  #searchbox {
+  #search-box {
     background-color: #ffffff99;
     color: black;
   }
   /* make sure the placeholder text is also visible */
-  #searchbox::placeholder {
+  #search-box::placeholder {
     color: black;
   }
   /* swap all the background of the overlays for a lighter colour */
@@ -336,15 +336,15 @@ span {
     background-color: #88888855;
     color: black;
   }
-  .dailybox {
+  .daily-box {
     background-color: #ffffff99;
     color: black;
   }
-  .extrainfobox {
+  .extra-info-box {
     background-color: #ffffff88;
     color: black;
   }
-  .mainDisplay {
+  .main-dislay {
     background-color: lightskyblue;
     color: black;
   }

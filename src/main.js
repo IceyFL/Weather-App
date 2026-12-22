@@ -1,17 +1,17 @@
 // GET ALL OF THE BOXES THAT WILL NEED UPDATING
 //get suggestion list
-const suggestionbox = document.getElementById("suggestionbox");
+const suggestionbox = document.getElementById("suggestion-box");
 //get searchbar and searchform
-const searchform = document.getElementById("searchbar");
-const searchbar = document.getElementById("searchbox");
+const searchform = document.getElementById("search-bar");
+const searchbar = document.getElementById("search-box");
 //get the hourly forecast day select box
-const daySelect = document.getElementById("dayselect");
+const daySelect = document.getElementById("day-select");
 //get unit select box
-const unitselect = document.getElementById("unitselector");
+const unitselect = document.getElementById("unit-selector");
 //get curtemp box
-const curtemp = document.getElementById("curtemp");
+const curtemp = document.getElementById("cur-temp");
 //get feels like box
-const feelslikebox = document.getElementById("feelslike");
+const feelslikebox = document.getElementById("feels-like");
 //get humidity box
 const humiditybox = document.getElementById("humidity");
 //get wind box
@@ -24,8 +24,8 @@ const dailyContainer = document.getElementById("daily");
 const hourlyContainer = document.getElementById("hourly");
 
 //get the dark mode indicator and switch
-const lightindic = document.getElementById("curmode");
-const lightswitch = document.getElementById("lightswitch");
+const lightindic = document.getElementById("cur-mode");
+const lightswitch = document.getElementById("light-switch");
 
 //api link for cities sugggestions
 const citiesAPI =
@@ -190,7 +190,7 @@ async function getWeather(coords) {
 //function to update the UI with the new location
 async function updateLocation(name, coords) {
   //get location message and update to the new location
-  const locationmsg = document.getElementById("locationMsg");
+  const locationmsg = document.getElementById("location-msg");
   locationmsg.textContent = name;
 
   //update weather from api
@@ -200,7 +200,7 @@ async function updateLocation(name, coords) {
   const curdate = new Date();
 
   //get the date message
-  const datemsg = document.getElementById("dateMsg");
+  const datemsg = document.getElementById("date-msg");
   //get the day and month
   let day = curdate.toLocaleDateString("en-GB", { weekday: "long" });
   let month = curdate.toLocaleDateString("en-gb", { month: "short" });
@@ -276,21 +276,21 @@ function clearDays() {
 //function to create the a daily label box
 function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
   //create the main div for the day box
-  const dailyBox = document.createElement("div");
-  dailyBox.className = "dailybox";
+  const dailyBox = document.createElement("ul");
+  dailyBox.className = "daily-box";
 
   //create the heading for the days name
-  const heading = document.createElement("p");
+  const heading = document.createElement("h2");
   heading.textContent = dayLabel;
 
   //create the weather icon
   const weathericon = document.createElement("p");
-  weathericon.className = "weatherIconDaily";
+  weathericon.className = "weather-icon-daily";
   weathericon.textContent = getWeatherEmoji(weather_code);
 
   //create the minmax div
   const minmax = document.createElement("div");
-  minmax.className = "minmax";
+  minmax.className = "min-max";
 
   //create the min temp
   const maxP = document.createElement("p");
@@ -309,11 +309,11 @@ function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
 //function to add a hourly box
 function addHourlyBox(weather_code, time, temp) {
   //create the div
-  const hourBox = document.createElement("div");
+  const hourBox = document.createElement("ul");
   hourBox.className = "hour";
 
   //create the time and icon tag
-  const infoMsg = document.createElement("p");
+  const infoMsg = document.createElement("h2");
   infoMsg.textContent = getWeatherEmoji(weather_code) + " " + time;
 
   //create the temperature tag

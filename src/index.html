@@ -9,83 +9,83 @@
   </head>
   <body>
     <!-- create the navbar -->
-    <nav class="navbar">
+    <header class="nav-bar">
     <!-- logo -->
     <img src="assets/logo.png" id="logo" alt="Logo" />
     <!-- units select box -->
     <div>
-        <span id="curmode">🌙</span>
+        <span id="cur-mode">🌙</span>
         <!-- switch rather than checkbox-->
         <label class="switch">Dark Mode Checkbox
-        <input type="checkbox" id="lightswitch" />
+        <input type="checkbox" id="light-switch" />
         <span class="slider"></span>
         </label>
 
-        <label for="unitselector">Unit Selection</label>
-        <select id="unitselector">
+        <label for="unit-selector">Unit Selection</label>
+        <select id="unit-selector">
         <option>Metric</option>
         <option>Imperial</option>
         </select>
     </div>
-    </nav>
+    </header>
 
     <main>
-      <h1 id="welcomeMessage">How's the sky looking today?</h1>
+      <h1 id="welcome-message">How's the sky looking today?</h1>
 
       <!-- searchbar -->
-      <form role="search" id="searchbar">
-        <label for="searchbox">Location Search Box</label>
-        <input type="text" id="searchbox" placeholder="Search for a place..." />
+      <form role="search" id="search-bar">
+        <label for="search-box">Location Search Box</label>
+        <input type="text" id="search-box" placeholder="Search for a place..." />
         <button type="submit">Search</button>
-        <ul id="suggestionbox" class="suggestions"></ul>
+        <ul id="suggestion-box" class="suggestions"></ul>
       </form>
 
       <!-- make a main ui grid for layout -->
-      <div class="mainui">
+      <div class="main-ui">
         <!-- make this one div as it should all be on the left -->
         <div>
           <!-- add a div for the main temperature and location display -->
-          <div class="mainDisplay">
+          <section class="main-display">
             <div id="messages">
-              <h2 id="locationMsg">Loading...</h2>
-              <p id="dateMsg"></p>
+              <h2 id="location-msg">Loading...</h2>
+              <time id="date-msg"></time>
             </div>
-            <h1 id="curtemp"></h1>
-          </div>
+            <p id="cur-temp"></p>
+          </section>
 
           <!-- div for the extra current info -->
-          <div class="extrainfo">
+          <section class="extra-info">
             <!-- create a seperate div for each info box -->
-            <div class="extrainfobox">
-              <h2>Feels Like</h2>
-              <h1 id="feelslike"></h1>
+            <div class="extra-info-box">
+              <h3>Feels Like</h3>
+              <p id="feels-like"></p>
             </div>
-            <div class="extrainfobox">
-              <h2>Humidity</h2>
-              <h1 id="humidity"></h1>
+            <div class="extra-info-box">
+              <h3>Humidity</h3>
+              <p id="humidity"></p>
             </div>
-            <div class="extrainfobox">
-              <h2>Wind</h2>
-              <h1 id="wind"></h1>
+            <div class="extra-info-box">
+              <h3>Wind</h3>
+              <p id="wind"></p>
             </div>
-            <div class="extrainfobox">
-              <h2>Precipitation</h2>
-              <h1 id="precipitation"></h1>
+            <div class="extra-info-box">
+              <h3>Precipitation</h3>
+              <p id="precipitation"></p>
             </div>
-          </div>
+          </section>
 
           <!-- div for the daily forecast -->
           <div id="daily" class="daily">
-            <h1>Daily forecast</h1>
+            <h2>Daily forecast</h2>
           </div>
         </div>
 
         <!-- div for the hourly forecast -->
         <section id="hourly" class="hourly">
           <div class="info">
-            <h1>Hourly Forecast</h1>
-            <label for="dayselect">Day Selector</label>
-            <select id="dayselect">
+            <h2>Hourly Forecast</h2>
+            <label for="day-select">Day Selector</label>
+            <select id="day-select">
               <option value="1">Monday</option>
               <option value="2">Tuesday</option>
               <option value="3">Wednesday</option>
