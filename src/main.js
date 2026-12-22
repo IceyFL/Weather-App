@@ -280,7 +280,7 @@ function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
   dailyBox.className = "daily-box";
 
   //create the heading for the days name
-  const heading = document.createElement("h2");
+  const heading = document.createElement("h3");
   heading.textContent = dayLabel;
 
   //create the weather icon
@@ -313,7 +313,7 @@ function addHourlyBox(weather_code, time, temp) {
   hourBox.className = "hour";
 
   //create the time and icon tag
-  const infoMsg = document.createElement("h2");
+  const infoMsg = document.createElement("h3");
   infoMsg.textContent = getWeatherEmoji(weather_code) + " " + time;
 
   //create the temperature tag
