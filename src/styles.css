@@ -244,6 +244,12 @@ label {
   font-size: 36px;
   margin: 0 0 15px 0;
 }
+/* style the weather description */
+.weather-desc-daily {
+  padding-bottom: 10px;
+  font-size: 16px;
+  min-height: 40px;
+}
 
 /* style the hourly forecast */
 .hourly {

@@ -10,6 +10,8 @@ const daySelect = document.getElementById("day-select");
 const unitselect = document.getElementById("unit-selector");
 //get curtemp box
 const curtemp = document.getElementById("cur-temp");
+//get current weather desc box
+const curDesc = document.getElementById("cur-weather-desc");
 //get feels like box
 const feelslikebox = document.getElementById("feels-like");
 //get humidity box
@@ -45,34 +47,34 @@ let curunitsshort = ["C°", "km/h"];
 
 //list of weather codes and corresponding icons
 const weatherEmojis = {
-  0: "☀️", // Clear sky
-  1: "🌤️", // Mainly clear
-  2: "⛅", // Partly cloudy
-  3: "☁️", // Overcast
-  45: "🌫️", // Fog
-  48: "🌫️", // Rime fog
-  51: "🌦️", // Light drizzle
-  53: "🌦️", // Moderate drizzle
-  55: "🌧️", // Dense drizzle
-  61: "🌧️", // Slight rain
-  63: "🌧️", // Moderate rain
-  65: "🌧️", // Heavy rain
-  71: "❄️", // Slight snow
-  73: "❄️", // Moderate snow
-  75: "❄️", // Heavy snow
-  77: "🌨️", // Snow grains
-  80: "🌦️", // Slight rain showers
-  81: "🌦️", // Moderate rain showers
-  82: "⛈️", // Violent rain showers
-  85: "🌨️", // Slight snow showers
-  86: "🌨️", // Heavy snow showers
-  95: "⛈️", // Thunderstorm
-  96: "⛈️", // Thunderstorm with slight hail
-  99: "⛈️", // Thunderstorm with heavy hail
+  0: ["☀️", "Clear sky"],
+  1: ["🌤️", "Mainly clear"],
+  2: ["⛅", "Partly cloudy"],
+  3: ["☁️", "Overcast"],
+  45: ["🌫️", "Fog"],
+  48: ["🌫️", "Rime fog"],
+  51: ["🌦️", "Light drizzle"],
+  53: ["🌦️", "Moderate drizzle"],
+  55: ["🌧️", "Dense drizzle"],
+  61: ["🌧️", "Slight rain"],
+  63: ["🌧️", "Moderate rain"],
+  65: ["🌧️", "Heavy rain"],
+  71: ["❄️", "Slight snow"],
+  73: ["❄️", "Moderate snow"],
+  75: ["❄️", "Heavy snow"],
+  77: ["🌨️", "Snow grains"],
+  80: ["🌦️", "Slight rain showers"],
+  81: ["🌦️", "Moderate rain showers"],
+  82: ["⛈️", "Violent rain showers"],
+  85: ["🌨️", "Slight snow showers"],
+  86: ["🌨️", "Heavy snow showers"],
+  95: ["⛈️", "Thunderstorm"],
+  96: ["⛈️", "Thunderstorm with slight hail"],
+  99: ["⛈️", "Thunderstorm with heavy hail"],
 };
 //function to quickly get the relevant emoji
-function getWeatherEmoji(code) {
-  return weatherEmojis[code] ?? "🌡️";
+function getWeatherInfo(code) {
+  return weatherEmojis[code] ?? ["🌡️", "Unknown"];
 }
 
 //function to clear the suggestions box
@@ -210,10 +212,11 @@ async function updateLocation(name, coords) {
 
   //put the current temp on the messagebox
   curtemp.textContent =
-    getWeatherEmoji(current["weather_code"]) +
+    getWeatherInfo(current["weather_code"])[0] +
     " " +
     current["temperature_2m"] +
     "°";
+    curDesc.textContent = getWeatherInfo(current["weather_code"])[1];
 
   //update the current extra info boxes
   feelslikebox.textContent = current["apparent_temperature"] + "°";
@@ -279,7 +282,11 @@ function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
   //create the weather icon
   const weathericon = document.createElement("p");
   weathericon.className = "weather-icon-daily";
-  weathericon.textContent = getWeatherEmoji(weather_code);
+  weathericon.textContent = getWeatherInfo(weather_code)[0];
+
+  const weatherDesc = document.createElement("p");
+  weatherDesc.className = "weather-desc-daily"
+  weatherDesc.textContent = getWeatherInfo(weather_code)[1];
 
   //create the minmax div
   const minmax = document.createElement("div");
@@ -295,7 +302,7 @@ function addDailyBox(dayLabel, minTemp, maxTemp, weather_code) {
 
   //add them all to the correct parents
   minmax.append(maxP, minP);
-  dailyBox.append(heading, weathericon, minmax);
+  dailyBox.append(heading, weathericon, weatherDesc, minmax);
   dailyContainer.appendChild(dailyBox);
 }
 
@@ -307,14 +314,19 @@ function addHourlyBox(weather_code, time, temp) {
 
   //create the time and icon tag
   const infoMsg = document.createElement("h3");
-  infoMsg.textContent = getWeatherEmoji(weather_code) + " " + time;
+  infoMsg.textContent = getWeatherInfo(weather_code)[0] + " " + time;
+
+  //create the weather desc
+  const weatherDesc = document.createElement("p");
+  weatherDesc.textContent = getWeatherInfo(weather_code)[1]
+  weatherDesc.style.fontSize = "18px";
 
   //create the temperature tag
   const tempMsg = document.createElement("p");
   tempMsg.textContent = temp + "°";
 
   //add the p tags to the div
-  hourBox.append(infoMsg, tempMsg);
+  hourBox.append(infoMsg, weatherDesc, tempMsg);
   //add the div to the page
   hourlyContainer.appendChild(hourBox);
 }
